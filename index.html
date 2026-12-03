@@ -598,5 +598,113 @@ function checkGiftRarity() {
   result.style.display = "block";
 }
 </script>
+
+<section id="favorites" style="background:#172b45;color:white;padding:20px;border-radius:16px;margin:20px 0;font-family:Arial,sans-serif;">
+  <h2>⭐ Избранное</h2>
+  <p style="color:#a9bdd4;">Сохраняй интересные NFT-подарки</p>
+
+  <input id="fav-name" type="text" placeholder="Название подарка" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0;border-radius:8px;">
+
+  <input id="fav-price" type="number" min="0" placeholder="Цена подарка" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0;border-radius:8px;">
+
+  <select id="fav-currency" style="width:100%;padding:12px;margin:8px 0;border-radius:8px;">
+    <option value="⭐">Telegram Stars ⭐</option>
+    <option value="TON">TON 💎</option>
+    <option value="₸">Тенге ₸</option>
+  </select>
+
+  <button id="fav-add" style="width:100%;padding:14px;background:#299dff;color:white;border:0;border-radius:10px;font-size:16px;margin-top:8px;">
+    + Добавить в избранное
+  </button>
+
+  <h3>Мои подарки</h3>
+  <div id="fav-list"></div>
+  <p id="fav-empty" style="color:#a9bdd4;">Пока здесь ничего нет</p>
+  <p style="font-size:12px;color:#a9bdd4;">Избранное сохраняется в этом браузере на этом устройстве.</p>
+</section>
+
+<script>
+(function () {
+  const nameInput = document.getElementById("fav-name");
+  const priceInput = document.getElementById("fav-price");
+  const currencyInput = document.getElementById("fav-currency");
+  const addButton = document.getElementById("fav-add");
+  const list = document.getElementById("fav-list");
+  const empty = document.getElementById("fav-empty");
+
+  if (!nameInput || !priceInput || !currencyInput || !addButton || !list || !empty) return;
+
+  let favorites = [];
+
+  try {
+    favorites = JSON.parse(localStorage.getItem("giftradar-favorites") || "[]");
+    if (!Array.isArray(favorites)) favorites = [];
+  } catch (error) {
+    favorites = [];
+  }
+
+  function saveFavorites() {
+    try {
+      localStorage.setItem("giftradar-favorites", JSON.stringify(favorites));
+    } catch (error) {
+      alert("Не удалось сохранить избранное в браузере.");
+    }
+  }
+
+  function renderFavorites() {
+    list.innerHTML = "";
+    empty.style.display = favorites.length ? "none" : "block";
+
+    favorites.forEach(function (gift, index) {
+      const card = document.createElement("div");
+      card.style.cssText = "background:#203d5e;padding:14px;border-radius:12px;margin:10px 0;";
+
+      const title = document.createElement("strong");
+      title.textContent = gift.name;
+
+      const price = document.createElement("p");
+      price.textContent = "Цена: " + gift.price + " " + gift.currency;
+
+      const remove = document.createElement("button");
+      remove.textContent = "Удалить";
+      remove.style.cssText = "background:#d94b5b;color:white;border:0;padding:9px 14px;border-radius:8px;";
+      remove.addEventListener("click", function () {
+        favorites.splice(index, 1);
+        saveFavorites();
+        renderFavorites();
+      });
+
+      card.appendChild(title);
+      card.appendChild(price);
+      card.appendChild(remove);
+      list.appendChild(card);
+    });
+  }
+
+  addButton.addEventListener("click", function () {
+    const name = nameInput.value.trim();
+    const price = Number(priceInput.value);
+
+    if (!name || priceInput.value === "" || !Number.isFinite(price) || price < 0) {
+      alert("Введи название и корректную цену.");
+      return;
+    }
+
+    favorites.push({
+      name: name,
+      price: price,
+      currency: currencyInput.value
+    });
+
+    saveFavorites();
+    renderFavorites();
+
+    nameInput.value = "";
+    priceInput.value = "";
+  });
+
+  renderFavorites();
+})();
+</script>
 </body>
 </html>
