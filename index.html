@@ -250,43 +250,56 @@ footer {
 
 <script>
 
-const gifts = [
-  {
-    name: "Plush Pepe",
-    model: "Emerald",
-    price: "Цена уточняется",
-    rarity: "Коллекционный подарок"
-  },
-  {
-    name: "Durov's Cap",
-    model: "Black",
-    price: "Цена уточняется",
-    rarity: "Коллекционный подарок"
-  },
-  {
-    name: "Astral Shard",
-    model: "Blue",
-    price: "Цена уточняется",
-    rarity: "Коллекционный подарок"
-  },
-  {
-    name: "Berry Box",
-    model: "Strawberry",
-    price: "Цена уточняется",
-    rarity: "Коллекционный подарок"
-  },
-  {
-    name: "Vintage Cigar",
-    model: "Classic",
-    price: "Цена уточняется",
-    rarity: "Коллекционный подарок"
-  },
-  {
-    name: "Magic Potion",
-    model: "Purple",
-    price: "Цена уточняется",
-    rarity: "Коллекционный подарок"
-  }
+const giftNames = [
+"Intelligence Cups", "Algorithm Cups", "Durov's Glasses",
+"Heart Lockets", "Heroic Helmets", "Mighty Arms",
+"Nail Bracelets", "Lucky Lockets", "Precious Peaches",
+"Perfume Bottles", "Mini Oscars", "Gem Signets",
+"Bling Binkies", "Plush Pepe", "Resistance Dogs",
+"Ion Gems", "Genie Lamps", "Astral Shards",
+"Ionic Dryers", "Bonded Rings", "Artisan Bricks",
+"Magic Potions", "Durov's Caps", "Love Candles",
+"Sharp Tongues", "Khabib's Papakhas", "Rare Birds",
+"Mirage Lamps", "Valentine Boxes", "Neko Helmets",
+"Electric Skulls", "Surge Boards", "Sleigh Bells",
+"Joyful Bundles", "Fine Pens", "Westside Signs",
+"Snow Mittens", "Record Players", "Eternal Roses",
+"Cupid Charms", "Myth Masks", "Loot Bags",
+"Sky Stilettos", "Pretty Posies", "Mad Pumpkins",
+"Flying Brooms", "Low Riders", "Holiday Drinks",
+"Love Potions", "Snow Globes", "Bunny Muffins",
+"Skull Flowers", "Lush Bouquets", "Signet Rings",
+"Hanging Stars", "UFC Strikes", "Kissed Frogs",
+"Crystal Balls", "Diamond Rings", "Mousse Cakes",
+"Vintage Cigars", "Berry Boxes", "Top Hats",
+"Jingle Bells", "Bow Ties", "Hypno Lollipops",
+"Trapped Hearts", "Star Notepads", "Money Pots",
+"Restless Jars", "Winter Wreaths", "Timeless Books",
+"Voodoo Dolls", "Swiss Watches", "Snake Boxes",
+"Tama Gadgets", "Pet Snakes", "Spiced Wines",
+"Happy Brownies", "Eternal Candles", "Faith Amulets",
+"Santa Hats", "Big Years", "Fresh Socks",
+"Moon Pendants", "Scared Cats", "Jester Hats",
+"Cookie Hearts", "Jelly Bunnies", "Hex Pots",
+"Spring Baskets", "Sakura Flowers", "Input Keys",
+"Jacks-in-the-Box", "Whip Cupcakes", "Victory Medals",
+"Jolly Chimps", "Xmas Stockings", "Stellar Rockets",
+"Light Swords", "Candy Canes", "Mood Packs",
+"Pool Floats", "Evil Eyes", "Ginger Cookies",
+"Snoop Cigars", "Clover Pins", "Lunar Snakes",
+"Party Sparklers", "Swag Bags", "B-Day Candles",
+"Instant Ramens", "Easter Eggs", "Spy Agarics",
+"Toy Bears", "Liberty Figures", "Witch Hats",
+"Homemade Cakes", "Desk Calendars", "Ice Creams",
+"Vice Creams", "Chill Flames", "Snoop Doggs", "Lol Pops"
+];
+
+const gifts = giftNames.map(name => ({
+  name: name,
+  model: "Коллекционная серия",
+  price: "Цена не указана",
+  rarity: "Данные уточняются"
+}));
 
 ];
 
