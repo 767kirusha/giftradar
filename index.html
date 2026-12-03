@@ -667,40 +667,6 @@ function checkGiftRarity() {
   renderFavorites();
 })();
 </script>
- </
-<script>
-function showTab(tab) {
-  const ids = {
-    calculator: 'profit-calculator',
-    history: 'price-history',
-    rarity: 'rarity-search',
-    favorites: 'favorites'
-  };
-
-  Object.values(ids).forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.style.display = 'none';
-  });
-
-  if (tab === 'home') {
-    document.querySelectorAll('body > *').forEach(el => {
-      if (
-        el.id !== 'gift-menu' &&
-        el.id !== 'top' &&
-        el.tagName !== 'SCRIPT' &&
-        el.tagName !== 'STYLE'
-      ) {
-        el.style.display = '';
-      }
-    });
-  } else {
-    const el = document.getElementById(ids[tab]);
-    if (el) el.style.display = '';
-  }
-
-  window.scrollTo(0, 0);
-}
-</script>
 </body>
 <div id="top"></div>
 </html>
