@@ -185,7 +185,7 @@ footer {
 <header>
 
   <div class="top">
-
+<div id="top"></div>
     <div class="logo">🎁 Gift<span>Radar</span></div>
 
     <button id="lang" onclick="changeLang()">EN</button>
@@ -782,5 +782,13 @@ function checkGiftRarity() {
   render();
 })();
 </script>
+
+<nav id="gift-menu" style="position:sticky;top:0;z-index:999;background:#10233a;padding:10px;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid #294765;font-family:Arial,sans-serif;">
+  <a href="#top" style="background:#203d5e;color:white;padding:10px;border-radius:10px;text-decoration:none;white-space:nowrap;">🏠 Главная</a>
+  <a href="#profit-calculator" style="background:#203d5e;color:white;padding:10px;border-radius:10px;text-decoration:none;white-space:nowrap;">💰 Калькулятор</a>
+  <a href="#price-history" style="background:#203d5e;color:white;padding:10px;border-radius:10px;text-decoration:none;white-space:nowrap;">📊 История</a>
+  <a href="#rarity-search" style="background:#203d5e;color:white;padding:10px;border-radius:10px;text-decoration:none;white-space:nowrap;">🔎 Редкость</a>
+  <a href="#favorites" style="background:#203d5e;color:white;padding:10px;border-radius:10px;text-decoration:none;white-space:nowrap;">⭐ Избранное</a>
+</nav>
 </body>
 </html>
