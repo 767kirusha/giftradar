@@ -537,5 +537,66 @@ function updateGiftHistory() {
   });
 })();
 </script>
+
+<section id="rarity-search" style="background:#172b45;color:white;padding:20px;border-radius:16px;margin:20px 0;font-family:Arial,sans-serif;">
+  <h2>🔎 Поиск редких NFT</h2>
+  <p style="color:#a9bdd4;">Проверь редкость атрибутов подарка</p>
+
+  <label>Название подарка</label>
+  <input id="rarity-name" placeholder="Например, Chill Flame" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px;border-radius:8px;">
+
+  <label>Редкость модели (%)</label>
+  <input id="rarity-model" type="number" min="0.01" max="100" step="0.01" placeholder="Например, 3" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px;border-radius:8px;">
+
+  <label>Редкость фона (%)</label>
+  <input id="rarity-background" type="number" min="0.01" max="100" step="0.01" placeholder="Например, 1.5" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px;border-radius:8px;">
+
+  <label>Редкость узора (%)</label>
+  <input id="rarity-pattern" type="number" min="0.01" max="100" step="0.01" placeholder="Например, 0.2" style="width:100%;box-sizing:border-box;padding:12px;margin:8px 0 14px;border-radius:8px;">
+
+  <button onclick="checkGiftRarity()" style="width:100%;padding:14px;background:#299dff;color:white;border:0;border-radius:10px;font-size:16px;">
+    Проверить редкость
+  </button>
+
+  <div id="rarity-result" style="display:none;background:#203d5e;padding:15px;border-radius:12px;margin-top:15px;">
+    <h3 id="rarity-title"></h3>
+    <p id="rarity-details"></p>
+  </div>
+
+  <p style="font-size:12px;color:#a9bdd4;">
+    Оценка демонстрационная. Редкость отдельных атрибутов не равна редкости всего подарка.
+  </p>
+</section>
+
+<script>
+function checkGiftRarity() {
+  const name = document.getElementById("rarity-name").value.trim();
+  const model = Number(document.getElementById("rarity-model").value);
+  const background = Number(document.getElementById("rarity-background").value);
+  const pattern = Number(document.getElementById("rarity-pattern").value);
+
+  const result = document.getElementById("rarity-result");
+
+  if (!name || !model || !background || !pattern ||
+      model > 100 || background > 100 || pattern > 100 ||
+      model < 0.01 || background < 0.01 || pattern < 0.01) {
+    alert("Заполни все поля корректными значениями от 0.01 до 100");
+    return;
+  }
+
+  const average = (model + background + pattern) / 3;
+
+  let rating = "Обычные атрибуты";
+  if (average < 1) rating = "Очень редкие атрибуты 🔥";
+  else if (average < 5) rating = "Редкие атрибуты 💎";
+  else if (average < 15) rating = "Необычные атрибуты ⭐";
+
+  document.getElementById("rarity-title").textContent = name;
+  document.getElementById("rarity-details").textContent =
+    rating + ". Средняя редкость атрибутов: " + average.toFixed(2) + "%.";
+
+  result.style.display = "block";
+}
+</script>
 </body>
 </html>
