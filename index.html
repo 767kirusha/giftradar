@@ -475,5 +475,67 @@ function updateGiftHistory() {
   document.getElementById("price-line").setAttribute("points", gift.points);
 }
 </script>
+ 
+<section id="price-history" style="background:#172b45;color:white;padding:20px;border-radius:16px;margin:20px 0;font-family:Arial,sans-serif;">
+  <h2>📊 История цен NFT</h2>
+  <p style="color:#a9bdd4;">Демонстрационная статистика</p>
+
+  <label for="gift-choice">Выбери подарок:</label>
+  <select id="gift-choice" style="width:100%;padding:12px;margin:12px 0;border-radius:8px;">
+    <option value="chill">Chill Flame</option>
+    <option value="lol">Lol Pop</option>
+    <option value="ramen">Instant Ramen</option>
+  </select>
+
+  <div style="background:#203d5e;padding:15px;border-radius:12px;margin:10px 0;">
+    <p>Минимальная цена</p>
+    <h2 id="gift-min">347 ⭐</h2>
+  </div>
+
+  <div style="background:#203d5e;padding:15px;border-radius:12px;margin:10px 0;">
+    <p>Средняя цена</p>
+    <h2 id="gift-average">390 ⭐</h2>
+  </div>
+
+  <h3>Изменение цены</h3>
+  <div id="gift-bars" style="height:130px;display:flex;align-items:end;gap:12px;padding:10px;background:#10233a;border-radius:12px;">
+    <div style="height:35%;flex:1;background:#299dff;border-radius:5px 5px 0 0;"></div>
+    <div style="height:55%;flex:1;background:#299dff;border-radius:5px 5px 0 0;"></div>
+    <div style="height:45%;flex:1;background:#299dff;border-radius:5px 5px 0 0;"></div>
+    <div style="height:75%;flex:1;background:#299dff;border-radius:5px 5px 0 0;"></div>
+    <div style="height:90%;flex:1;background:#299dff;border-radius:5px 5px 0 0;"></div>
+  </div>
+
+  <p style="font-size:12px;color:#a9bdd4;">
+    ⚠️ Все значения вымышленные, для демонстрации работы приложения.
+  </p>
+</section>
+
+<script>
+(function () {
+  const data = {
+    chill: {min:347, average:390, bars:[35,55,45,75,90]},
+    lol: {min:420, average:460, bars:[45,35,60,80,65]},
+    ramen: {min:290, average:325, bars:[30,50,40,65,85]}
+  };
+
+  const choice = document.getElementById("gift-choice");
+  const min = document.getElementById("gift-min");
+  const average = document.getElementById("gift-average");
+  const bars = document.getElementById("gift-bars");
+
+  if (!choice || !min || !average || !bars) return;
+
+  choice.addEventListener("change", function () {
+    const gift = data[choice.value];
+    min.textContent = gift.min + " ⭐";
+    average.textContent = gift.average + " ⭐";
+
+    bars.innerHTML = gift.bars.map(function (height) {
+      return '<div style="height:' + height + '%;flex:1;background:#299dff;border-radius:5px 5px 0 0;"></div>';
+    }).join("");
+  });
+})();
+</script>
 </body>
 </html>
