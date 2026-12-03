@@ -378,6 +378,57 @@ render();
 
 </script>
 
+ 
+<section id="profit-calculator" style="background:#172b45;color:white;padding:20px;border-radius:16px;margin:20px 0;font-family:Arial;">
+  <h2>💰 Калькулятор прибыли</h2>
+
+  <label>Валюта</label>
+  <select id="currency" style="display:block;width:100%;padding:12px;margin:8px 0;">
+    <option value="⭐">Telegram Stars ⭐</option>
+    <option value="TON">TON 💎</option>
+    <option value="₸">Тенге ₸</option>
+  </select>
+
+  <label>Цена покупки</label>
+  <input id="buy" type="number" placeholder="Например, 100" style="display:block;width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+  <label>Цена продажи</label>
+  <input id="sell" type="number" placeholder="Например, 150" style="display:block;width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+  <label>Комиссия (%)</label>
+  <input id="fee" type="number" value="5" min="0" max="100" style="display:block;width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+  <button onclick="calculateProfit()" style="width:100%;padding:14px;background:#299dff;color:white;border:0;border-radius:10px;font-size:16px;">
+    Рассчитать прибыль
+  </button>
+
+  <h3 id="result">Твой результат появится здесь</h3>
+</section>
+
+<script>
+function calculateProfit() {
+  const buy = Number(document.getElementById("buy").value);
+  const sell = Number(document.getElementById("sell").value);
+  const fee = Number(document.getElementById("fee").value);
+  const currency = document.getElementById("currency").value;
+  const result = document.getElementById("result");
+
+  if (buy <= 0 || sell < 0 || fee < 0 || fee > 100 ||
+      document.getElementById("buy").value === "" ||
+      document.getElementById("sell").value === "") {
+    result.textContent = "Проверь введённые значения";
+    return;
+  }
+
+  const profit = sell * (1 - fee / 100) - buy;
+  const percent = profit / buy * 100;
+
+  result.textContent =
+    "Прибыль: " + profit.toFixed(2) + " " + currency +
+    " (" + percent.toFixed(2) + "%)";
+}
+</script>
+</body>
 </body>
 
 </html>
