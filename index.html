@@ -429,52 +429,7 @@ function calculateProfit() {
 }
 </script>
 
-<section id="price-history" style="background:#172b45;color:white;padding:20px;border-radius:16px;margin:20px 0;font-family:Arial;">
-  <h2>📊 История цен NFT</h2>
-  <p style="color:#a9bdd4;">Демонстрационные данные GiftRadar</p>
 
-  <label>Выбери подарок:</label>
-  <select id="gift-select" onchange="updateGiftHistory()" style="width:100%;padding:12px;margin:10px 0;">
-    <option value="chill">Chill Flame</option>
-    <option value="lol">Lol Pop</option>
-    <option value="ramen">Instant Ramen</option>
-  </select>
-
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-    <div style="background:#203d5e;padding:14px;border-radius:12px;">
-      <small>Минимальная цена</small>
-      <h3 id="min-price">347 ⭐</h3>
-    </div>
-    <div style="background:#203d5e;padding:14px;border-radius:12px;">
-      <small>Средняя цена</small>
-      <h3 id="avg-price">390 ⭐</h3>
-    </div>
-  </div>
-
-  <h3>Изменение цены</h3>
-  <svg id="price-chart" viewBox="0 0 320 150" style="width:100%;background:#10233a;border-radius:12px;">
-    <polyline id="price-line" points="10,110 70,90 130,100 190,55 250,70 310,30" fill="none" stroke="#36a9ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
-
-  <p id="history-note" style="color:#a9bdd4;font-size:13px;">
-    Данные демонстрационные, не являются реальными рыночными котировками.
-  </p>
-</section>
-
-<script>
-const giftHistory = {
-  chill: {min:347, avg:390, points:"10,110 70,90 130,100 190,55 250,70 310,30"},
-  lol: {min:420, avg:460, points:"10,100 70,80 130,90 190,60 250,40 310,55"},
-  ramen: {min:290, avg:325, points:"10,120 70,100 130,110 190,80 250,90 310,60"}
-};
-
-function updateGiftHistory() {
-  const gift = giftHistory[document.getElementById("gift-select").value];
-  document.getElementById("min-price").textContent = gift.min + " ⭐";
-  document.getElementById("avg-price").textContent = gift.avg + " ⭐";
-  document.getElementById("price-line").setAttribute("points", gift.points);
-}
-</script>
  
 <section id="price-history" style="background:#172b45;color:white;padding:20px;border-radius:16px;margin:20px 0;font-family:Arial,sans-serif;">
   <h2>📊 История цен NFT</h2>
