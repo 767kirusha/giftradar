@@ -349,6 +349,10 @@ function changeLang() {
 }
 
 function render() {
+  if (gifts.length === 0) {
+  document.getElementById("gifts").innerHTML = "";
+  return;
+}
   const query = document.getElementById("search")
     .value.toLowerCase().trim();
 
