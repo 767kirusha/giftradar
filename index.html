@@ -395,7 +395,25 @@ function render() {
   const filtered = gifts.filter(g =>
     (g.name + " " + g.model).toLowerCase().includes(query)
   );
+const sort = document.getElementById("giftSort").value;
 
+if (sort === "cheap") {
+  filtered.sort((a, b) =>
+    (a.price ?? Infinity) - (b.price ?? Infinity)
+  );
+}
+
+if (sort === "expensive") {
+  filtered.sort((a, b) =>
+    (b.price ?? -Infinity) - (a.price ?? -Infinity)
+  );
+}
+
+if (sort === "name") {
+  filtered.sort((a, b) =>
+    a.name.localeCompare(b.name)
+  );
+}
   document.getElementById("gifts").innerHTML =
     filtered.length
       ? filtered.map(g => `
