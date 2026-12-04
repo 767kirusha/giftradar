@@ -248,7 +248,16 @@ footer {
     oninput="render()"
 
   >
+<select id="giftSort" onchange="render()"
+style="width:100%;padding:14px;margin-bottom:15px;
+border-radius:12px;background:#17212b;color:white;
+border:1px solid #344454;font-size:15px;">
 
+  <option value="name">🔤 По названию</option>
+  <option value="cheap">💰 Сначала дешёвые</option>
+  <option value="expensive">💎 Сначала дорогие</option>
+
+</select>
     <<div class="section-title" id="catalog">Каталог подарков</div>
 
 <div id="catalog-status" class="muted">
