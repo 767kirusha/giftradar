@@ -249,152 +249,143 @@ footer {
 </footer>
 
 <script>
+ 
+const API_URL = "https://atlannn.github.io/telegram-gifts-floor-price/api/v1/latest.json";
 
-const giftNames = [
-"Intelligence Cups", "Algorithm Cups", "Durov's Glasses",
-"Heart Lockets", "Heroic Helmets", "Mighty Arms",
-"Nail Bracelets", "Lucky Lockets", "Precious Peaches",
-"Perfume Bottles", "Mini Oscars", "Gem Signets",
-"Bling Binkies", "Plush Pepe", "Resistance Dogs",
-"Ion Gems", "Genie Lamps", "Astral Shards",
-"Ionic Dryers", "Bonded Rings", "Artisan Bricks",
-"Magic Potions", "Durov's Caps", "Love Candles",
-"Sharp Tongues", "Khabib's Papakhas", "Rare Birds",
-"Mirage Lamps", "Valentine Boxes", "Neko Helmets",
-"Electric Skulls", "Surge Boards", "Sleigh Bells",
-"Joyful Bundles", "Fine Pens", "Westside Signs",
-"Snow Mittens", "Record Players", "Eternal Roses",
-"Cupid Charms", "Myth Masks", "Loot Bags",
-"Sky Stilettos", "Pretty Posies", "Mad Pumpkins",
-"Flying Brooms", "Low Riders", "Holiday Drinks",
-"Love Potions", "Snow Globes", "Bunny Muffins",
-"Skull Flowers", "Lush Bouquets", "Signet Rings",
-"Hanging Stars", "UFC Strikes", "Kissed Frogs",
-"Crystal Balls", "Diamond Rings", "Mousse Cakes",
-"Vintage Cigars", "Berry Boxes", "Top Hats",
-"Jingle Bells", "Bow Ties", "Hypno Lollipops",
-"Trapped Hearts", "Star Notepads", "Money Pots",
-"Restless Jars", "Winter Wreaths", "Timeless Books",
-"Voodoo Dolls", "Swiss Watches", "Snake Boxes",
-"Tama Gadgets", "Pet Snakes", "Spiced Wines",
-"Happy Brownies", "Eternal Candles", "Faith Amulets",
-"Santa Hats", "Big Years", "Fresh Socks",
-"Moon Pendants", "Scared Cats", "Jester Hats",
-"Cookie Hearts", "Jelly Bunnies", "Hex Pots",
-"Spring Baskets", "Sakura Flowers", "Input Keys",
-"Jacks-in-the-Box", "Whip Cupcakes", "Victory Medals",
-"Jolly Chimps", "Xmas Stockings", "Stellar Rockets",
-"Light Swords", "Candy Canes", "Mood Packs",
-"Pool Floats", "Evil Eyes", "Ginger Cookies",
-"Snoop Cigars", "Clover Pins", "Lunar Snakes",
-"Party Sparklers", "Swag Bags", "B-Day Candles",
-"Instant Ramens", "Easter Eggs", "Spy Agarics",
-"Toy Bears", "Liberty Figures", "Witch Hats",
-"Homemade Cakes", "Desk Calendars", "Ice Creams",
-"Vice Creams", "Chill Flames", "Snoop Doggs", "Lol Pops"
-];
-
-const gifts = giftNames.map(name => ({
-  name: name,
-  model: "Коллекционная серия",
-  price: "Цена не указана",
-  rarity: "Данные уточняются"
-}));
-
-
-
+let gifts = [];
 let english = false;
 
-function changeLang() {
+const knownNames = {
+  chillflame: "Chill Flame",
+  lolpop: "Lol Pop",
+  instantramen: "Instant Ramens",
+  plushpepe: "Plush Pepe",
+  durovscap: "Durov's Cap",
+  durovsglasses: "Durov's Glasses",
+  heartlocket: "Heart Lockets",
+  intelligencecup: "Intelligence Cups",
+  astralshard: "Astral Shards"
+};
 
+function formatName(slug) {
+  if (knownNames[slug]) return knownNames[slug];
+
+  return slug
+    .replace(/([a-z])([A-Z])/g, "$1 $2");
+}
+
+async function loadGifts() {
+  const status = document.getElementById("catalog-status");
+  status.textContent = "Загружаем каталог...";
+
+  try {
+    const response = await fetch(API_URL);
+
+    if (!response.ok) throw new Error("API error");
+
+    const data = await response.json();
+
+    gifts = Object.entries(data.floors).map(([slug, item]) => ({
+      name: formatName(slug),
+      model: "Коллекционная серия",
+      price: item.floor_gram,
+      fixedPrice: item.floor_fixed_gram,
+      rarity: "Редкость уточняется",
+      slug: slug,
+      lots: item.lots_seen
+    }));
+
+    gifts.sort((a, b) => a.name.localeCompare(b.name));
+
+    status.textContent =
+      "Обновлено: " + data.date +
+      " · Источник: Fragment";
+
+    render();
+
+  } catch (error) {
+    status.textContent =
+      "Не удалось загрузить цены. Попробуй обновить страницу.";
+
+    console.error(error);
+  }
+}
+
+function changeLang() {
   english = !english;
 
   document.getElementById("lang").textContent =
-
     english ? "RU" : "EN";
 
   document.getElementById("heading").textContent =
-
     english ? "NFT Gift Search" : "Поиск NFT-подарков";
 
   document.getElementById("subtitle").textContent =
-
     english
-
       ? "Analyze prices and compare listings"
-
       : "Анализируй цены и сравнивай предложения";
 
   document.getElementById("catalog").textContent =
-
     english ? "Gift catalog" : "Каталог подарков";
 
   document.getElementById("search").placeholder =
-
     english ? "Search gifts..." : "Найти подарок...";
 
   document.getElementById("about").textContent =
-
     english ? "About GiftRadar" : "О GiftRadar";
 
   document.getElementById("description").textContent =
-
     english
-
       ? "A service for exploring Telegram collectible gifts."
-
       : "Сервис для изучения рынка коллекционных подарков Telegram.";
 
   render();
-
 }
 
 function render() {
-
   const query = document.getElementById("search")
-
-    .value.toLowerCase();
+    .value.toLowerCase().trim();
 
   const filtered = gifts.filter(g =>
-
     (g.name + " " + g.model).toLowerCase().includes(query)
-
   );
 
   document.getElementById("gifts").innerHTML =
-
     filtered.length
-
       ? filtered.map(g => `
-
         <div class="card">
-
           <div class="card-top">
-
             <div class="gift">
-  <div style="font-size:42px;margin-bottom:8px;">🎁</div>
-  ${g.name}
-</div>
-
-            <div class="price">${g.price}</div>
-
+              <div style="font-size:36px;margin-bottom:8px;">🎁</div>
+              ${g.name}
+            </div>
+            <div class="price">
+              ${g.price !== null
+                ? g.price + " GRAM"
+                : "Нет цены"}
+            </div>
           </div>
 
           <div class="muted">${g.model}</div>
 
-          <div class="tag">${g.rarity}</div>
+          <div class="tag">
+            ${g.fixedPrice !== null
+              ? "Фиксированная цена: " + g.fixedPrice + " GRAM"
+              : "Только аукционные предложения или нет фиксированной цены"}
+          </div>
 
+          <div class="muted" style="margin-top:10px;">
+            Объявлений в выборке: ${g.lots}
+          </div>
         </div>
-
       `).join("")
-
       : `<p class="muted">${
-
           english ? "Nothing found" : "Ничего не найдено"
-
         }</p>`;
-
 }
+
+loadGifts();
+
 
 render();
 
