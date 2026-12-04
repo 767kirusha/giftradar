@@ -12,7 +12,17 @@
 
 <title>GiftRadar</title>
 
-<style>
+  .buy-button {
+  display: block;
+  margin-top: 14px;
+  padding: 12px;
+  background: #2481cc;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: bold;
+}<style>
 
 * { box-sizing: border-box; }
 
@@ -387,6 +397,14 @@ function render() {
           <div class="muted" style="margin-top:10px;">
             Объявлений в выборке: ${g.lots}
           </div>
+          <a
+  href="https://fragment.com/"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="buy-button"
+>
+  Открыть Fragment ↗
+</a>
         </div>
       `).join("")
       : `<p class="muted">${
