@@ -288,7 +288,9 @@ async function loadGifts() {
     if (!response.ok) throw new Error("API error");
 
     const data = await response.json();
-
+    if (!data.floors || typeof data.floors !== "object") {
+      throw new Error("Неверный формат данных");
+}
     gifts = Object.entries(data.floors).map(([slug, item]) => ({
       name: formatName(slug),
       model: "Коллекционная серия",
